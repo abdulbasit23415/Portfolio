@@ -17,10 +17,10 @@ export default function Home() {
       <ScrollProgress />
       <Navigation />
       <HeroSection />
+      <ProjectsSection />
       <AboutSection />
       <SkillsSection />
       <EducationSection />
-      <ProjectsSection />
       <ExperienceSection />
       <ResumeSection />
       <ContactSection />
