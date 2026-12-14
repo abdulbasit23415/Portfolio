@@ -4,93 +4,7 @@ import React, { useState } from 'react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ArrowUpRight } from 'lucide-react'
 
-type ProjectCard = {
-  title: string
-  description: string
-  technologies: string[]
-  link: string
-  github: string
-  category: string
-}
-
-const githubProfileUrl = 'https://github.com/abdulbasit23415'
-
-const allProjects: ProjectCard[] = [
-  {
-    title: 'AI Power Email',
-    description: 'AI-powered email marketing platform with AI-generated content, automated campaigns, intelligent A/B testing, follow-ups, and deliverability optimization.',
-    technologies: ['Next.js', 'Python', 'OpenAI', 'PostgreSQL'],
-    link: 'https://aipoweremail.com/',
-    github: githubProfileUrl,
-    category: 'AI/Full Stack',
-  },
-  {
-    title: 'AI RAG Chatbot',
-    description: 'AI-powered customer support platform that lets businesses train and deploy intelligent chatbots using RAG, LLMs, and custom knowledge bases.',
-    technologies: ['RAG', 'LLMs', 'Pinecone', 'Next.js', 'Python'],
-    link: 'https://airagchatbot.com',
-    github: githubProfileUrl,
-    category: 'AI',
-  },
-  {
-    title: 'WhatsApp Business Chatbot',
-    description: 'Final-year AI-powered WhatsApp chatbot for customer support and business workflow automation with webhooks and multi-user sessions.',
-    technologies: ['Python', 'WhatsApp API', 'FastAPI', 'Webhooks'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'AI/Automation',
-  },
-  {
-    title: 'UMT HR & Faculty Management',
-    description: 'Web-based portal for HR, faculty, and admin management with responsive UI, routing, and backend communication.',
-    technologies: ['Next.js', 'TypeScript', 'Supabase', 'Neon DB'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Full Stack',
-  },
-  {
-    title: 'Instagram Insights Scraper',
-    description: 'Full-stack data extraction tool for collecting posts, reels, profiles, and engagement data for analytics.',
-    technologies: ['Python', 'FastAPI', 'Apify Crawlee', 'PostgreSQL'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Data Science',
-  },
-  {
-    title: 'Hand Gesture Recognition',
-    description: 'Real-time computer vision system using MediaPipe, OpenCV, and CNNs to classify hand gestures.',
-    technologies: ['OpenCV', 'MediaPipe', 'CNN', 'Python'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Computer Vision',
-  },
-  {
-    title: 'Crypto Price Prediction',
-    description: 'Machine learning system for forecasting cryptocurrency prices with real-time API data and multiple predictive models.',
-    technologies: ['Random Forest', 'LSTM', 'ANN', 'Python'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Machine Learning',
-  },
-  {
-    title: 'Library Management System',
-    description: 'Team-based Python and SQL application for book records, borrow and return tracking, fines, search, and reporting.',
-    technologies: ['Python', 'SQL Server', 'OOP', 'Database Design'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Full Stack',
-  },
-  {
-    title: 'Fashion Connect',
-    description: 'Dynamic fashion platform built with Next.js and Strapi CMS for designers to showcase collections and users to browse content.',
-    technologies: ['Next.js', 'Strapi CMS', 'TypeScript', 'Zustand'],
-    link: githubProfileUrl,
-    github: githubProfileUrl,
-    category: 'Full Stack',
-  },
-]
-
-const categories = ['All', ...Array.from(new Set(allProjects.map((p) => p.category)))]
+import { allProjects, categories, githubProfileUrl } from '@/data/projects'
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All')
@@ -102,6 +16,18 @@ export function ProjectsSection() {
   return (
     <section id="projects" aria-label="Selected work" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-20">
       <SectionTitle title="Selected projects" />
+      {activeFilter === 'All' && <article className="featured-study">
+        <div><p className="console-label">Campaign automation / Case study</p><h3>AI Power Email</h3>
+        <p>One workspace for writing personalized email, scheduling campaigns and following up on replies.</p>
+        <a href="https://aipoweremail.com/" className="console-button">Visit platform ↗</a></div>
+        <figure><figcaption className="console-label">Campaign architecture</figcaption>
+          <ol>{['Contact files & CRM', 'API / MCP integration', 'AI personalization', 'Rate-limited campaign queue', 'SMTP delivery & IMAP sync'].map(stage => <li key={stage}>{stage}</li>)}</ol>
+        </figure>
+        <details><summary>Read the implementation notes</summary>
+          <p>Campaign teams need to keep contacts, drafts and delivery status in sync. PostgreSQL and Supabase support campaign data. A queue separates message preparation from delivery so sending limits can be applied across a campaign.</p>
+          <p>SMTP handles outgoing mail and IMAP synchronizes mailbox activity. Retry handling and duplicate-send prevention address the same operational challenge: a temporary delivery error should be recoverable without mailing a contact twice.</p>
+        </details>
+      </article>}
       <div className="mb-6 flex flex-wrap gap-x-5 gap-y-2">
         {categories.map(category => (
           <button key={category} aria-pressed={activeFilter === category} onClick={() => setActiveFilter(category)}
@@ -111,7 +37,7 @@ export function ProjectsSection() {
         ))}
       </div>
       <div className="project-index">
-      {filteredProjects.map(project => (
+      {filteredProjects.filter(project => activeFilter !== 'All' || project.title !== 'AI Power Email').map(project => (
         <article key={project.title} className="project-panel">
           <small className="console-label">{String(allProjects.indexOf(project) + 1).padStart(2, '0')} / {project.category}</small>
           <h3 className="text-xl font-semibold">{project.title}</h3>

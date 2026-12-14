@@ -21,6 +21,7 @@ export function ScrollProgress() {
     <div
       className="scroll-progress"
       style={{ width: `${progress}%` }}
+      aria-label="Page reading progress"
       role="progressbar"
       aria-valuenow={Math.round(progress)}
       aria-valuemin={0}

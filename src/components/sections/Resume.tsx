@@ -1,5 +1,3 @@
-'use client'
-
 import React from 'react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ScrollReveal } from '@/components/animations/ScrollReveal'

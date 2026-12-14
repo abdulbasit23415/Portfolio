@@ -6,15 +6,17 @@ import { Schema } from '@/components/seo/Schema'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://abdulbasit23415.vercel.app'),
-  title: 'Abdul Basit | AI Engineer & Full-Stack Developer',
-  description: 'AI Engineer and Full-Stack Developer specializing in LLMs, RAG pipelines, machine learning, and modern web applications. Explore my portfolio of AI-powered projects.',
+  title: 'Abdul Basit | AI Implementation & Automation Specialist',
+  description: 'Abdul Basit designs AI workflows, API integrations and business process automation with Python, Next.js and PostgreSQL.',
   keywords: ['AI Engineer', 'Full-Stack Developer', 'Data Scientist', 'Machine Learning', 'Next.js', 'Python', 'Abdul Basit'],
   authors: [{ name: 'Abdul Basit', url: 'https://abdulbasit23415.vercel.app' }],
   creator: 'Abdul Basit',
   generator: 'Next.js',
+  alternates: { canonical: '/' },
+  twitter: { card: 'summary_large_image' },
   openGraph: {
-    title: 'Abdul Basit | AI Engineer & Full-Stack Developer',
-    description: 'AI Engineer and Full-Stack Developer specializing in LLMs, RAG pipelines, machine learning, and modern web applications.',
+    title: 'Abdul Basit | AI Implementation & Automation Specialist',
+    description: 'Abdul Basit designs AI workflows, API integrations and business process automation with Python, Next.js and PostgreSQL.',
     url: 'https://abdulbasit23415.vercel.app',
     siteName: 'Abdul Basit Portfolio',
     type: 'website',
@@ -41,8 +43,9 @@ export default function RootLayout({
         <Schema />
       </head>
       <body className="antialiased bg-background text-foreground font-sans noise-overlay">
+        <a className="skip-link" href="#home">Skip to content</a>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   )
