@@ -1,18 +1,18 @@
 .console {
   color-scheme: dark;
-  --background: #080b0e;
-  --card: #10151b;
-  --secondary: #192128;
-  --foreground: #e5ecea;
-  --muted-foreground: #a2afae;
-  --primary: #8bdcb8;
+  --background: #08090B;
+  --card: #11151C;
+  --secondary: #0E1117;
+  --foreground: #F4F4F5;
+  --muted-foreground: #9CA3AF;
+  --primary: #34D399;
   --accent: #9ee4d3;
   --border: #2b363b;
   --ring: var(--primary);
   --font-console: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
-.console body, .console :is(h1,h2,h3,h4,h5,h6) { font-family: var(--font-console); }
+.console body, .console :is(h1,h2,h3,h4,h5,h6) { font-family: system-ui, sans-serif; }
 .console main { max-width: 84rem; margin: auto; border-inline: 1px solid var(--border); }
 .console .site-nav { background: var(--background); border-bottom: 1px solid var(--border); padding-block: .8rem; }
 .console .site-nav .nav-link { font-size: .8rem; }
@@ -62,4 +62,41 @@
   .console-intro { margin-top: 5rem; }
   .console-portrait { width: 9rem; }
   .console-facts { gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(7rem,1fr)); }
+}
+
+.console .console-label, .console-facts dt, .workflow-stages, .brand-mark { font-family: var(--font-console); }
+.brand-mark { font-size: 1.5rem; font-weight: 700; letter-spacing: -.1em; }
+.brand-mark span { color: var(--primary); }
+.console .console-intro { background: var(--secondary); grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr) minmax(8rem,.6fr); }
+.console-intro h1 { text-wrap: balance; font-weight: 580; }
+.console .console-intro .console-button:first-child { color: var(--background); background: var(--primary); }
+.workflow { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.workflow-stages { display: flex; flex-wrap: wrap; gap: .65rem; margin: .8rem 0; }
+.workflow-stages button { position: relative; flex: 1 1 6.8rem; min-height: 44px; background: var(--card); border: 1px solid var(--border); font-size: .85rem; }
+.workflow-stages button + button::before { content: ''; width: .65rem; height: 1px; background: var(--primary); position: absolute; right: 100%; top: 50%; }
+.workflow-stages button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); }
+.workflow p, .featured-study p { color: var(--muted-foreground); line-height: 1.6; }
+.featured-study { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; padding: clamp(1.25rem,4vw,3rem); background: var(--secondary); border: 1px solid var(--border); margin-bottom: 2rem; }
+.featured-study h3 { font-size: clamp(2rem,4vw,3.6rem); margin: .7rem 0; letter-spacing: -.045em; }
+.featured-study a { margin-top: 1.4rem; }
+.featured-study li { border-left: 2px solid var(--primary); padding: .45rem .9rem; margin: .3rem 0; background: var(--card); }
+.featured-study details { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1rem; }
+.featured-study summary { cursor: pointer; color: var(--primary); }
+.featured-study details p { max-width: 70ch; margin-top: .6rem; }
+.console section h2 { font-size: clamp(1.5rem,3vw,2.4rem); text-transform: none; letter-spacing: -.04em; }
+.console section h2::before { content: none; }
+.skip-link { position: fixed; top: -6rem; z-index: 100; background: var(--card); padding: 1rem; }
+.skip-link:focus { top: 0; }
+.console a:hover { text-decoration: underline; text-underline-offset: .24em; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .project-panel { transition: border-color .18s; }
+  .project-panel:hover { border-color: var(--primary); }
+  .workflow-stages button[aria-pressed="true"] { animation: fadeIn .24s ease-out; }
+}
+@media (max-width: 900px) { .console .console-intro { grid-template-columns: minmax(0,1fr) minmax(8rem,25%); } }
+@media (max-width: 600px) {
+  .console .console-intro, .featured-study { grid-template-columns: minmax(0,1fr); }
+  .console-intro h1 { font-size: clamp(2rem,9vw,3rem); }
+  .workflow-stages button + button::before { content: none; }
 }

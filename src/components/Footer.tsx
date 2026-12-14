@@ -31,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 glass-card-premium rounded-lg flex items-center justify-center text-foreground/60"
-                data-brand="github"
+                aria-label="GitHub" data-brand="github"
               >
                 <Github size={18} />
               </a>
@@ -40,14 +40,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon w-10 h-10 glass-card-premium rounded-lg flex items-center justify-center text-foreground/60"
-                data-brand="linkedin"
+                aria-label="LinkedIn" data-brand="linkedin"
               >
                 <Linkedin size={18} />
               </a>
               <a
                 href="mailto:kashifabdulbasit@gmail.com"
                 className="social-icon w-10 h-10 glass-card-premium rounded-lg flex items-center justify-center text-foreground/60"
-                data-brand="email"
+                aria-label="Email" data-brand="email"
               >
                 <Mail size={18} />
               </a>

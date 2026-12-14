@@ -25,8 +25,8 @@ export function SkillsSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="Technical Skills"
-          subtitle="A comprehensive toolkit of modern technologies and frameworks."
+          title="Technical expertise"
+          subtitle="The tools I use to connect models, applications and business workflows."
         />
 
         {/* Category tabs */}
@@ -91,7 +91,7 @@ export function SkillsSection() {
             ].map((skill) => (
               <GlassCard key={skill.title} tilt>
                 <div className="space-y-4">
-                  <h4 className="font-bold text-lg text-foreground">{skill.title}</h4>
+                  <h3 className="font-bold text-lg text-foreground">{skill.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{skill.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {skill.tags.map((tag) => (

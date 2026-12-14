@@ -63,11 +63,11 @@ export function ContactSection() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="Let's Connect"
+          title="Let’s talk about your workflow"
           subtitle="Have a project in mind or want to collaborate? I'd love to hear from you."
         />
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid min-w-0 md:grid-cols-2 gap-10">
           {/* Left — Contact Form */}
           <ScrollReveal direction="left">
             <GlassCard hover={false} className="!p-0 overflow-hidden">
@@ -80,7 +80,7 @@ export function ContactSection() {
                       <input
                         id="contact-name"
                         type="text"
-                        name="name"
+                        name="name" maxLength={100}
                         placeholder="Your name"
                         className="form-input"
                         required
@@ -92,7 +92,7 @@ export function ContactSection() {
                       <input
                         id="contact-email"
                         type="email"
-                        name="email"
+                        name="email" maxLength={254}
                         placeholder="your@email.com"
                         className="form-input"
                         required
@@ -106,7 +106,7 @@ export function ContactSection() {
                     <input
                       id="contact-subject"
                       type="text"
-                      name="subject"
+                      name="subject" maxLength={160}
                       placeholder="Project inquiry..."
                       className="form-input"
                       required
@@ -118,7 +118,7 @@ export function ContactSection() {
                     <label htmlFor="contact-message" className="block text-sm font-medium text-muted-foreground mb-2">Message</label>
                     <textarea
                       id="contact-message"
-                      name="message"
+                      name="message" maxLength={4000}
                       rows={5}
                       placeholder="Tell me about your project..."
                       className="form-input resize-none"
@@ -128,15 +128,15 @@ export function ContactSection() {
                   </div>
 
                   {submitStatus === 'error' && (
-                    <div className="p-3 text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-lg">
+                    <div role="alert" className="p-3 text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-lg">
                       {errorMessage}
                     </div>
                   )}
 
                   {submitStatus === 'success' && (
-                    <div className="p-3 text-sm text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center gap-2">
+                    <div role="status" className="p-3 text-sm text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center gap-2">
                       <CheckCircle2 size={16} />
-                      Message sent successfully! I'll get back to you soon.
+                      Message sent. I’ll get back to you soon.
                     </div>
                   )}
 
@@ -164,7 +164,7 @@ export function ContactSection() {
 
           {/* Right — Contact Info */}
           <ScrollReveal direction="right">
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               {/* Info cards */}
               <GlassCard tilt>
                 <div className="flex items-center gap-4">
@@ -175,7 +175,7 @@ export function ContactSection() {
                     <h4 className="font-semibold text-foreground">Email</h4>
                     <a
                       href="mailto:kashifabdulbasit@gmail.com"
-                      className="text-muted-foreground hover:text-accent transition-colors text-sm"
+                      className="break-all text-muted-foreground hover:text-accent transition-colors text-sm"
                     >
                       kashifabdulbasit@gmail.com
                     </a>
@@ -215,7 +215,7 @@ export function ContactSection() {
               {/* Social links */}
               <div>
                 <h4 className="font-semibold text-foreground mb-4">Follow Me</h4>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-3">
                   {socialLinks.map((social) => {
                     const Icon = social.icon
                     return (

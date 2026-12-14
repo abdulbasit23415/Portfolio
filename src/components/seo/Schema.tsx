@@ -6,14 +6,12 @@ export function Schema() {
     '@type': 'Person',
     '@id': 'https://abdulbasit23415.vercel.app/#person',
     name: 'Abdul Basit',
-    jobTitle: 'AI Engineer & Full-Stack Developer',
+    jobTitle: 'AI Implementation & Automation Specialist',
     url: 'https://abdulbasit23415.vercel.app',
     image: {
       '@type': 'ImageObject',
       url: 'https://abdulbasit23415.vercel.app/profile-v2.png',
-      width: 800,
-      height: 800,
-      caption: 'Abdul Basit - AI Engineer & Full-Stack Developer',
+      caption: 'Abdul Basit - AI Implementation & Automation Specialist',
     },
     email: 'kashifabdulbasit@gmail.com',
     telephone: '+92-319-153-3977',
@@ -34,7 +32,7 @@ export function Schema() {
     },
     alumniOf: {
       '@type': 'EducationalOrganization',
-      name: 'Information Technology University (ITU)',
+      name: 'Superior University',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lahore',
@@ -70,7 +68,7 @@ export function Schema() {
     '@id': 'https://abdulbasit23415.vercel.app/#website',
     url: 'https://abdulbasit23415.vercel.app',
     name: 'Abdul Basit Portfolio',
-    description: 'Portfolio of Abdul Basit: AI Engineer & Full-Stack Developer specializing in LLMs, RAG pipelines, and modern web applications.',
+    description: 'Portfolio of Abdul Basit: AI Implementation & Automation Specialist specializing in LLMs, RAG pipelines, and modern web applications.',
     author: {
       '@id': 'https://abdulbasit23415.vercel.app/#person',
     },
@@ -82,11 +80,10 @@ export function Schema() {
     '@type': 'ProfilePage',
     '@id': 'https://abdulbasit23415.vercel.app/#profilepage',
     url: 'https://abdulbasit23415.vercel.app',
-    name: 'Abdul Basit: AI Engineer & Full-Stack Developer Portfolio',
+    name: 'Abdul Basit: AI Implementation & Automation Specialist Portfolio',
     isPartOf: {
       '@id': 'https://abdulbasit23415.vercel.app/#website',
     },
-    dateCreated: '2025-01-01',
     dateModified: new Date().toISOString().split('T')[0],
     about: {
       '@id': 'https://abdulbasit23415.vercel.app/#person',
